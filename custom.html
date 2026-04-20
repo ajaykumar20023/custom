@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Tasks</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    margin-top: 30px;
+    transition: 0.3s;
+}
+
+.dark {
+    background-color: black;
+    color: white;
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+input {
+    padding: 10px;
+}
+</style>
+
+</head>
+<body>
+
+<h1 id="heading">Default Heading</h1>
+
+<input type="text" id="headingInput" placeholder="Enter heading">
+<button onclick="setCustomHeading()">Set Heading</button>
+<br><br>
+
+<button onclick="changeBackground()">Change Background</button>
+<br><br>
+
+<h2 id="time"></h2>
+<button onclick="showTime()">Show Time</button>
+<br><br>
+
+<h2 id="counter">0</h2>
+<button onclick="increase()">Increase</button>
+<button onclick="decrease()">Decrease</button>
+<br><br>
+
+<button onclick="resetAll()">Reset</button>
+<br><br>
+
+<button onclick="toggleDarkMode()">Dark Mode</button>
+
+<script>
+
+
+function setCustomHeading() {
+    let text = document.getElementById("headingInput").value;
+    let heading = document.getElementById("heading");
+
+    heading.innerText = text;
+
+    let hue = Math.floor(Math.random() * 360);
+    heading.style.color = "hsl(" + hue + ",70%,50%)";
+}
+
+
+function changeBackground() {
+    let r = Math.floor(Math.random() * 256);
+    let g = Math.floor(Math.random() * 256);
+    let b = Math.floor(Math.random() * 256);
+
+    document.body.style.backgroundColor = `rgb(${r},${g},${b})`;
+}
+
+function showTime() {
+    setInterval(() => {
+        let time = new Date().toLocaleTimeString();
+        document.getElementById("time").innerText = time;
+    }, 1000);
+}
+
+
+let count = 0;
+
+function updateCounter() {
+    let counter = document.getElementById("counter");
+    counter.innerText = count;
+
+    if (count > 0) {
+        counter.style.color = "green";
+    } else if (count < 0) {
+        counter.style.color = "red";
+    } else {
+        counter.style.color = "black";
+    }
+}
+
+function increase() {
+    count++;
+    updateCounter();
+}
+
+function decrease() {
+    count--;
+    updateCounter();
+}
+
+function resetAll() {
+    document.body.style.backgroundColor = "white";
+    document.getElementById("heading").innerText = "Default Heading";
+    document.getElementById("heading").style.color = "black";
+    document.getElementById("headingInput").value = "";
+    document.getElementById("time").innerText = "";
+    count = 0;
+    updateCounter();
+}
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+
+</script>
+
+</body>
+</html>
